@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Consultorio de Salud - Registro de Pacientes</title>
+    <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🏥 Consultorio de Salud</h1>
+            <p>Sistema de Registro de Pacientes</p>
+        </header>
+
+        <!-- Sección 1: Solicitar cantidad de pacientes -->
+        <div id="seccionCantidad" class="seccion">
+            <h2>Inicio de Registro</h2>
+            <label for="cantidadPacientes">¿Cuántos pacientes fueron atendidos hoy?</label>
+            <input type="number" id="cantidadPacientes" min="1" placeholder="Ingrese cantidad">
+            <button onclick="iniciarRegistro()">Comenzar Registro</button>
+        </div>
+
+        <!-- Sección 2: Ingresar datos de cada paciente -->
+        <div id="seccionRegistro" class="seccion" style="display: none;">
+            <h2>Registro de Paciente <span id="numeroPaciente"></span></h2>
+            
+            <div class="formulario">
+                <div class="campo">
+                    <label for="nombre">Nombre completo:</label>
+                    <input type="text" id="nombre" placeholder="Ej: Juan Pérez">
+                </div>
+
+                <div class="campo">
+                    <label for="edad">Edad (años):</label>
+                    <input type="number" id="edad" min="0" placeholder="Ej: 35">
+                </div>
+
+                <div class="campo">
+                    <label for="peso">Peso (Kg):</label>
+                    <input type="number" id="peso" min="0" step="0.1" placeholder="Ej: 70.5">
+                </div>
+
+                <div class="campo">
+                    <label for="sexo">Sexo:</label>
+                    <select id="sexo">
+                        <option value="">Seleccione...</option>
+                        <option value="Masculino">Masculino</option>
+                        <option value="Femenino">Femenino</option>
+                        <option value="Otro">Otro</option>
+                    </select>
+                </div>
+
+                <button onclick="registrarPaciente()">Registrar Paciente</button>
+            </div>
+        </div>
+
+        <!-- Sección 3: Mostrar resultados -->
+        <div id="seccionResultados" class="seccion" style="display: none;">
+            <h2>Resumen del Día</h2>
+            
+            <div class="estadisticas">
+                <div class="estadistica">
+                    <h3>Total de Pacientes</h3>
+                    <p id="totalPacientes" class="numero-grande">0</p>
+                </div>
+                <div class="estadistica">
+                    <h3>Promedio de Peso</h3>
+                    <p id="promedioPeso" class="numero-grande">0 Kg</p>
+                </div>
+            </div>
+
+            <h3>Lista de Pacientes Atendidos</h3>
+            <div id="listaPacientes"></div>
+        </div>
+    </div>
+
+    <script src="assets/js/app.js"></script>
+</body>
+</html>
